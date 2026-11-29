@@ -1,0 +1,871 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Maps · protótipo IHC",
+  "activeProfileSemantics": "Perfil ativo: {name}. Toque para editar.",
+  "@activeProfileSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivedTitle": "Você chegou!",
+  "arrivedBody": "{place}. Bom proveito!",
+  "attrBusy": "Movimento {level}",
+  "@attrBusy": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "attrLit": "{percent}% iluminada",
+  "@attrLit": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "attrSlope": "Inclinação até {percent}%",
+  "@attrSlope": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "attrStairs": "Tem escadas",
+  "attrNoStairs": "Sem escadas",
+  "audioToggle": "Áudio",
+  "hapticsToggle": "Vibração",
+  "endNavigation": "Encerrar",
+  "automationTitle": "Automação",
+  "back": "Voltar",
+  "close": "Fechar",
+  "cancel": "Cancelar",
+  "send": "Enviar",
+  "done": "Concluir",
+  "busTitle": "A pé + transporte público · {minutes} min",
+  "busStopLine": "Ponto perto de {place} · 3 min a pé",
+  "busAlert": "Avisar quando estiver chegando",
+  "busAlertSet": "Vamos avisar quando o {line} estiver chegando",
+  "@busAlertSet": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "busAlertSpeech": "O ônibus {line}, {description}, chega em {minutes} minutos.",
+  "@busAlertSpeech": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "busColorWhiteRedBlue": "branco com faixas vermelha e azul",
+  "busColorGreenWhite": "branco com verde, articulado, com hastes no teto",
+  "busColorBlueSilver": "azul com prata, articulado",
+  "busIllustrativeNote": "Linhas e horários ilustrativos para o protótipo. Fotos reais do Wikimedia Commons.",
+  "changeProfile": "Trocar perfil",
+  "continueRoute": "Continuar",
+  "seeAlternative": "Ver alternativa",
+  "criteriaTitle": "O que importa para você",
+  "criteriaLit": "Priorizar ruas iluminadas",
+  "criteriaLitSubtitle": "Usa dados de iluminação pública quando existem",
+  "criteriaBusy": "Preferir ruas movimentadas",
+  "criteriaBusySubtitle": "Comércio aberto e mais pessoas por perto",
+  "criteriaStairs": "Evitar escadas",
+  "criteriaStairsSubtitle": "Para cadeira de rodas, carrinho ou mala",
+  "criteriaSlope": "Inclinação máxima",
+  "criteriaExtraTime": "Tempo extra aceitável",
+  "demoTitle": "Menu do apresentador",
+  "demoHome": "Início",
+  "demoRoutes": "Rotas",
+  "demoProfile": "Editor de perfil",
+  "demoOrientation": "Orientação inicial",
+  "demoNavigation": "Navegação",
+  "demoWarning": "Aviso sem dados",
+  "demoBus": "Ônibus",
+  "demoClockNight": "Simular 21:40",
+  "demoClockDay": "Simular 14:10",
+  "destinationUfabc": "UFABC – Campus Santo André",
+  "distanceKm": "{value} km",
+  "@distanceKm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceMeters": "{meters} m",
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "etaLine": "{distance} · chegada {time}",
+  "@etaLine": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "gapNotice": "Sem dados de iluminação e calçada em {meters} m deste trajeto",
+  "@gapNotice": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "goStraightToStart": "Siga em frente",
+  "turnLeftToStart": "Vire à esquerda",
+  "turnRightToStart": "Vire à direita",
+  "instructionOnStreet": "{maneuver} na {street}",
+  "@instructionOnStreet": {
+    "placeholders": {
+      "maneuver": {
+        "type": "String"
+      },
+      "street": {
+        "type": "String"
+      }
+    }
+  },
+  "levelLow": "baixo",
+  "levelMedium": "médio",
+  "levelHigh": "alto",
+  "lookFor": "Procure: {description}",
+  "@lookFor": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "lookForTitle": "Procure o ônibus",
+  "lowFloor": "Piso baixo e rampa",
+  "maneuverDepart": "Comece",
+  "maneuverLeft": "Vire à esquerda",
+  "maneuverRight": "Vire à direita",
+  "maneuverSlightLeft": "Mantenha-se à esquerda",
+  "maneuverSlightRight": "Mantenha-se à direita",
+  "maneuverSharpLeft": "Vire totalmente à esquerda",
+  "maneuverSharpRight": "Vire totalmente à direita",
+  "maneuverStraight": "Siga em frente",
+  "maneuverArrive": "Você chegou ao destino",
+  "micSemantics": "Comando de voz. Toque para falar, toque longo para digitar.",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "modeWalk": "A pé",
+  "modeBus": "Transporte público",
+  "navStartSpeech": "Vamos lá. {instruction}.",
+  "@navStartSpeech": {
+    "placeholders": {
+      "instruction": {
+        "type": "String"
+      }
+    }
+  },
+  "navCueSpeech": "Em {meters} metros, {instruction}.",
+  "@navCueSpeech": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "instruction": {
+        "type": "String"
+      }
+    }
+  },
+  "navWarningSpeech": "Atenção: os próximos {meters} metros não têm dados de iluminação. Você quer ver uma alternativa ou continuar?",
+  "@navWarningSpeech": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "navContinueSpeech": "Certo, seguindo pela rota atual.",
+  "navAlternativeSpeech": "Mostrando uma rota com dados completos.",
+  "navArrivedSpeech": "Você chegou: {place}.",
+  "orientationAligned": "Isso! Siga em frente",
+  "orientationAlignedSpeech": "Isso! Agora é só seguir em frente.",
+  "orientationHint": "Gire o corpo até a seta apontar para cima. O celular vibra quando estiver certo.",
+  "orientationSpeech": "Para começar, {turn}.",
+  "@orientationSpeech": {
+    "placeholders": {
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "orientationSubtitle": "e siga pela {street} por {distance}",
+  "@orientationSubtitle": {
+    "placeholders": {
+      "street": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "originStation": "Estação Prefeito Celso Daniel – Santo André",
+  "percentValue": "{value}%",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "plusMinutes": "+{minutes} min",
+  "@plusMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "photoCredit": "Foto: {credit}",
+  "@photoCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSafeNight": "Noturno Seguro",
+  "profileAccessible": "Sem rampa íngreme",
+  "profileBalanced": "Equilibrado",
+  "profileFast": "Mais rápido",
+  "profileSafeNightDescription": "Ruas iluminadas e movimentadas, mesmo que leve alguns minutos a mais.",
+  "profileAccessibleDescription": "Sem escadas e com inclinação suave. Bom para cadeira, carrinho ou mala.",
+  "profileBalancedDescription": "Equilíbrio entre tempo, iluminação e conforto.",
+  "profileFastDescription": "O menor tempo possível, como hoje.",
+  "profileActive": "Perfil {profile}",
+  "@profileActive": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "profileConfirmed": "Perfil confirmado",
+  "useProfile": "Usar",
+  "profileEditorTitle": "Perfil de caminhada",
+  "profilesTitle": "Perfis de caminhada",
+  "recentTitle": "Recentes",
+  "recommendedForProfile": "Melhor para seu perfil",
+  "routeSafeTitle": "Mais segura segundo os dados disponíveis",
+  "routeAccessibleTitle": "Mais plana e sem escadas",
+  "routeFastTitle": "Mais rápida",
+  "routeSafeExplanation": "+{extra} min, por {street}: iluminada e com comércio aberto.",
+  "@routeSafeExplanation": {
+    "placeholders": {
+      "extra": {
+        "type": "int"
+      },
+      "street": {
+        "type": "String"
+      }
+    }
+  },
+  "routeAccessibleExplanation": "+{extra} min, por {street}: rampas suaves e nenhuma escada.",
+  "@routeAccessibleExplanation": {
+    "placeholders": {
+      "extra": {
+        "type": "int"
+      },
+      "street": {
+        "type": "String"
+      }
+    }
+  },
+  "routeFastExplanation": "Caminho mais curto, mas com ruas residenciais escuras e uma escadaria.",
+  "routesTitle": "Rotas a pé para você",
+  "saveProfile": "Salvar · {profile}",
+  "@saveProfile": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "Para onde vamos?",
+  "startNavigation": "Começar navegação",
+  "startRoute": "Iniciar · {minutes} min",
+  "@startRoute": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "tapForDetails": "Toque de novo para ver detalhes",
+  "timelineWalkToStop": "Caminhe até o ponto perto de {place}",
+  "timelineWait": "Espere no ponto",
+  "timelineRide": "Linha {line} até perto de {place}",
+  "@timelineRide": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineWalkToUfabc": "Caminhe até {place}",
+  "typeCommandTitle": "Digite um comando",
+  "typeCommandHint": "Ex.: rota mais iluminada",
+  "unnamedPath": "caminho de pedestres",
+  "voiceListening": "Estou ouvindo…",
+  "voiceHint": "Tente: “rota mais iluminada”, “sem rampa”, “ônibus”",
+  "voiceNotUnderstood": "Não entendi. Tente “rota mais segura” ou “iniciar”.",
+  "voiceUnavailable": "O reconhecimento de voz não está disponível. Toque e segure o microfone para digitar.",
+  "voiceYouSaid": "Você disse: {text}",
+  "@voiceYouSaid": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceReplyDestination": "Indo para {place}. Ordenei as rotas pelo seu perfil.",
+  "voiceReplySafest": "Mostrando a rota mais iluminada e movimentada.",
+  "voiceReplyAccessible": "Mostrando a rota sem escadas e com rampas suaves.",
+  "voiceReplyFastest": "Mostrando a rota mais rápida.",
+  "voiceReplyStart": "Vamos começar. Primeiro, veja para que lado virar.",
+  "voiceReplyAlternative": "Aqui está uma alternativa com dados completos.",
+  "voiceReplyContinue": "Ok, continuando pela rota atual.",
+  "voiceReplyBus": "Estes são os ônibus que chegam agora, com foto e cor.",
+  "voiceReplyStop": "Navegação encerrada.",
+  "voiceReplyTheme": "Tema alterado.",
+  "voiceReplyHelp": "Você pode dizer: ir para a Sé, São Mateus, Itaquera, Tatuapé ou UFABC, rota mais segura, sem rampa, mais rápida, iniciar, ônibus, quero ir sentado ou encerrar.",
+  "warningTitle": "Trecho sem dados de iluminação",
+  "warningBody": "Os próximos {meters} m não têm informação de iluminação nem de calçada. Isso não quer dizer que sejam inseguros, só que não sabemos.",
+  "@warningBody": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "warningAlternativeInfo": "A outra rota evita este trecho e tem dados completos.",
+  "occupancyLow": "Vazio · dá para ir sentado",
+  "occupancyMedium": "Moderado · poucos lugares",
+  "occupancyHigh": "Lotado · provavelmente em pé",
+  "occupancyTitle": "Lotação agora",
+  "fareTitle": "Passagem e cartões aceitos",
+  "cardBom": "Cartão BOM",
+  "cardSaMunicipal": "Cartão municipal SA",
+  "cardContactless": "Aproximação (crédito/débito)",
+  "cardCash": "Dinheiro",
+  "seatWarning": "Lotado agora: ordenamos primeiro os ônibus com lugar livre",
+  "criteriaSeat": "Prefiro ir sentado no transporte",
+  "criteriaSeatSubtitle": "Prioriza ônibus mais vazios, mesmo que cheguem um pouco depois",
+  "voiceReplySeat": "Mostrando primeiro os ônibus com lugar para sentar.",
+  "@arrivedBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@navArrivedSpeech": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceReplyDestination": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@timelineWalkToStop": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@timelineWalkToUfabc": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@busStopLine": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "routesSourceLine": "Rotas: {source} · {attributes}",
+  "@routesSourceLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "attributes": {
+        "type": "String"
+      }
+    }
+  },
+  "dataSimulated": "iluminação simulada",
+  "dataMissing": "sem dados de iluminação",
+  "routeNoAttributes": "A fonte desta rota não tem dados de iluminação, movimento nem inclinação. Compare só pelo tempo.",
+  "busColorYellowSilver": "amarelo com prata, piso baixo",
+  "busColorWhiteBlue": "branco com faixa azul, elétrico",
+  "cardBilheteUnico": "Bilhete Único",
+  "cardTop": "Cartão TOP",
+  "occupancyEstimated": "Estimativa por horário, não é contagem em tempo real",
+  "searchPlacesTitle": "Para onde vamos?",
+  "searchPlacesHint": "Buscar lugar",
+  "searchSourceLive": "Busca ao vivo: {source}",
+  "@searchSourceLive": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSourceSaved": "Locais salvos no protótipo",
+  "searchNoResults": "Nenhum lugar encontrado",
+  "searchFailed": "Sem conexão com {source}. Use um dos locais salvos.",
+  "@searchFailed": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "scenarioSubtitle": "{area} · {distance}",
+  "@scenarioSubtitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "demoScenario": "Trajeto",
+  "profileCustom": "Personalizado",
+  "profileCustomDescription": "Criado por você",
+  "profileNoSchedule": "Sem horário automático",
+  "scheduleRange": "{days} {start}–{end}",
+  "@scheduleRange": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "newProfile": "Novo perfil",
+  "newProfileName": "Meu perfil {number}",
+  "@newProfileName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "saveAsCustom": "Criar perfil com estes critérios",
+  "saveAsCustomSubtitle": "Fica salvo como opção e pode ter dias e horários automáticos",
+  "criteriaWeightsNote": "Os critérios dão pesos às rotas: todas continuam na lista, só muda a ordem.",
+  "profileNameLabel": "Nome do perfil",
+  "scheduleTitle": "Quando usar automaticamente",
+  "scheduleSubtitle": "Nesses dias e horários o app usa este perfil sozinho. Horários de perfis seus não podem se sobrepor.",
+  "scheduleAdd": "Adicionar horário",
+  "scheduleRemove": "Remover horário",
+  "scheduleFrom": "De",
+  "scheduleTo": "Até",
+  "scheduleOvernight": "Termina no dia seguinte.",
+  "scheduleConflict": "Conflita com o horário de “{profile}”. Escolha outro intervalo.",
+  "@scheduleConflict": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleSave": "Salvar horário",
+  "profileDelete": "Excluir perfil",
+  "measuredSlope": "Inclinação medida {value}",
+  "@measuredSlope": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "measuredSlopeUnknown": "Inclinação: sem dados de altitude",
+  "slopeFlat": "plano",
+  "walkingSpeed": "{speed} km/h",
+  "@walkingSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivedPace": "Você levou {taken} min · indicado {indicated} min",
+  "@arrivedPace": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "indicated": {
+        "type": "int"
+      }
+    }
+  },
+  "arrivedPaceLearned": "As próximas estimativas vão usar o seu ritmo.",
+  "paceSlower": "{percent}% mais lento que a média",
+  "@paceSlower": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paceFaster": "{percent}% mais rápido que a média",
+  "@paceFaster": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paceAverage": "igual à média",
+  "paceNoteDefault": "Tempo médio de caminhada. Ele se ajusta ao seu ritmo depois da primeira caminhada.",
+  "paceNotePersonal": "Tempos no seu ritmo",
+  "paceAdjustedTag": "no seu ritmo",
+  "presetReadOnly": "Perfil padrão: não pode ser alterado. Toque para criar um perfil seu com estes critérios.",
+  "useProfileNamed": "Usar · {profile}",
+  "@useProfileNamed": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "demoResetPace": "Zerar ritmo e medições",
+  "paceNoteStandard": "Tempo médio, sem ajuste",
+  "paceShowStandard": "Ver tempo médio",
+  "paceShowPersonal": "Ver no meu ritmo",
+  "unsavedTitle": "Salvar o perfil?",
+  "unsavedBody": "As alterações em “{profile}” ainda não foram salvas. Se sair agora, elas serão perdidas.",
+  "@unsavedBody": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "unsavedDiscard": "Descartar",
+  "unsavedKeep": "Continuar editando",
+  "unsavedSave": "Salvar",
+  "profileSettings": "Configurar perfis",
+  "transitSuggested": "Mais de {distance} a pé: começamos pelo transporte público. Para ir a pé, correndo ou de bicicleta, use o botão abaixo.",
+  "@transitSuggested": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "automationByTime": "Definir perfil pelo horário",
+  "automationByTimeOn": "Agora: {profile}. Perfis seus com horário têm preferência.",
+  "automationByTimeOff": "Desligado: fica o último perfil que você usou.",
+  "scheduledNow": "Ativo pelo horário",
+  "youAreHere": "Você está em",
+  "@automationByTimeOn": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "busOutside": "Por fora",
+  "busInside": "Por dentro",
+  "onBoardTitle": "No ônibus",
+  "busAirOn": "Ar-condicionado",
+  "busAirOff": "Sem ar-condicionado",
+  "chargerNone": "Sem carregador",
+  "chargerUsbA": "Carregador USB-A",
+  "chargerUsbC": "Carregador USB-C",
+  "chargerUsbAandC": "Carregador USB-A e USB-C",
+  "busTransfers": "{count, plural, =0{Direto, sem baldeação} =1{1 baldeação} other{{count} baldeações}}",
+  "criteriaTransfers": "Menos baldeações",
+  "criteriaTransfersSubtitle": "No transporte público, opções diretas ganham peso",
+  "@busTransfers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileGreen": "Arborizado",
+  "profileGreenDescription": "Ruas com árvores e parques, mesmo que leve alguns minutos a mais.",
+  "criteriaGreen": "Preferir ruas arborizadas",
+  "criteriaGreenSubtitle": "Sombra, árvores e parques no caminho",
+  "attrTrees": "{percent}% arborizada",
+  "welcomeTitle": "Boas-vindas ao Caminhar",
+  "termsTitle": "Termos de uso e privacidade",
+  "termsLocation": "Usamos sua localização só para traçar rotas a partir de onde você está.",
+  "termsDevice": "Perfis, ritmo de caminhada e inclinação medida ficam salvos só no seu celular.",
+  "termsData": "Iluminação, movimento e lotação podem ser estimados; o app avisa quando faltam dados.",
+  "termsVoice": "O microfone só é usado quando você toca no botão de voz.",
+  "termsAccept": "Li e aceito os termos de uso",
+  "allowLocation": "Aceitar e permitir localização",
+  "@attrTrees": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "modeBike": "Bicicleta",
+  "paceNoteBike": "Tempos de bicicleta (cerca de 15 km/h), nas mesmas rotas e critérios do a pé.",
+  "hazardLowLight": "Trecho pouco iluminado ({meters} m)",
+  "hazardDanger": "Trecho marcado como perigoso ({meters} m)",
+  "hazardKeepGoing": "Só um aviso: a rota continua normalmente.",
+  "navLowLightSpeech": "Atenção: logo à frente, trecho pouco iluminado de {meters} metros.",
+  "navDangerSpeech": "Atenção: logo à frente, trecho marcado como perigoso, {meters} metros. Fique atento.",
+  "@hazardLowLight": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "@hazardDanger": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "@navLowLightSpeech": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "@navDangerSpeech": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "@busTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "routesTitleBike": "Rotas de bicicleta para você",
+  "modeRun": "Corrida",
+  "modeSelect": "Como você vai",
+  "routesTitleRun": "Rotas de corrida para você",
+  "paceNoteRun": "Tempos de corrida (cerca de 10 km/h), nas mesmas rotas e critérios do a pé.",
+  "showMore": "Mostrar mais",
+  "showLess": "Mostrar menos",
+  "hazardLowLightShort": "Trecho pouco iluminado",
+  "hazardDangerShort": "Trecho perigoso",
+  "chargerUnknown": "Carregador: sem informação da operadora",
+  "busAirUnknown": "Ar-condicionado: sem informação da operadora",
+  "busNoSunday": "Não circula aos domingos e feriados",
+  "trolleybusLabel": "Trólebus · elétrico, preso aos fios",
+  "trolleybusFleetNote": "O corredor usa trólebus e ônibus a diesel: pode chegar um ou outro. Os trólebus estão sendo repintados de verde-claro desde 2026. Foto ilustrativa da frota; não há foto livre do interior.",
+  "navProfileTitle": "Rota ajustada ao perfil {profile}",
+  "@navProfileTitle": {
+    "placeholders": {
+      "profile": {}
+    }
+  },
+  "navProfileBody": "Prioriza {prefs}.",
+  "@navProfileBody": {
+    "placeholders": {
+      "prefs": {}
+    }
+  },
+  "navProfileSpeech": "Rota ajustada ao seu perfil {profile}: prioriza {prefs}.",
+  "@navProfileSpeech": {
+    "placeholders": {
+      "profile": {},
+      "prefs": {}
+    }
+  },
+  "prefLit": "ruas iluminadas",
+  "prefBusy": "ruas movimentadas",
+  "prefTrees": "ruas arborizadas",
+  "prefNoStairs": "caminhos sem escada",
+  "prefGentle": "subidas leves",
+  "prefShortest": "o caminho mais curto",
+  "listAnd": "{head} e {last}",
+  "@listAnd": {
+    "placeholders": {
+      "head": {},
+      "last": {}
+    }
+  },
+  "highlightLit": "Trecho bem iluminado · {meters} m",
+  "@highlightLit": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "highlightBusy": "Rua movimentada, com comércio · {meters} m",
+  "@highlightBusy": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "highlightTrees": "Trecho arborizado · {meters} m",
+  "@highlightTrees": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "highlightNoStairs": "Rampa no lugar da escada · {meters} m",
+  "@highlightNoStairs": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "highlightGentle": "Trecho plano · {meters} m",
+  "@highlightGentle": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "highlightLitSpeech": "Agora, {meters} metros de ruas bem iluminadas",
+  "@highlightLitSpeech": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "highlightBusySpeech": "Agora, {meters} metros de rua movimentada, com comércio aberto",
+  "@highlightBusySpeech": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "highlightTreesSpeech": "Agora, {meters} metros de rua arborizada, com sombra",
+  "@highlightTreesSpeech": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "highlightNoStairsSpeech": "À frente, uma rampa evita a escada",
+  "highlightGentleSpeech": "Agora, {meters} metros de trecho plano",
+  "@highlightGentleSpeech": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "navHighlightBody": "Escolhido pelo seu perfil {profile}.",
+  "@navHighlightBody": {
+    "placeholders": {
+      "profile": {}
+    }
+  },
+  "navOffRouteTitle": "Você saiu do caminho",
+  "navOffRouteBody": "Recalculando a rota a partir de onde você está.",
+  "navOffRouteSpeech": "Você saiu do caminho. Recalculando a rota.",
+  "navReroutedTitle": "Rota alterada",
+  "navReroutedBody": "Agora pela rota “{route}”, via {street}.",
+  "@navReroutedBody": {
+    "placeholders": {
+      "route": {},
+      "street": {}
+    }
+  },
+  "navReroutedSpeech": "Mudei sua rota para: {route}. {instruction}.",
+  "@navReroutedSpeech": {
+    "placeholders": {
+      "route": {},
+      "instruction": {}
+    }
+  },
+  "navRejoinTitle": "Rota recalculada",
+  "navRejoinBody": "Voltando ao caminho via {street}.",
+  "@navRejoinBody": {
+    "placeholders": {
+      "street": {}
+    }
+  },
+  "navRejoinSpeech": "Rota recalculada para voltar ao caminho. {instruction}.",
+  "@navRejoinSpeech": {
+    "placeholders": {
+      "instruction": {}
+    }
+  },
+  "demoDeviate": "Simular desvio da rota",
+  "appearanceTitle": "Aparência",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Escuro",
+  "walkOnlyDestination": "Para este destino perto da UFABC, a demo só tem rotas a pé, de corrida ou de bicicleta.",
+  "seeWalkingRoutes": "Ver rotas a pé"
+}

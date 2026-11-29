@@ -1,0 +1,67 @@
+# Regras de lint do protótipo (ver STYLE.md para as regras de arquitetura).
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  exclude:
+    - build/**
+    - android/**
+    - lib/l10n/generated/**
+  errors:
+    always_use_package_imports: error
+    avoid_relative_lib_imports: error
+    directives_ordering: error
+    require_trailing_commas: error
+    sort_child_properties_last: error
+    sort_constructors_first: error
+    sort_unnamed_constructors_first: error
+    always_declare_return_types: error
+    prefer_single_quotes: error
+    prefer_const_constructors: error
+    prefer_const_declarations: error
+    prefer_const_literals_to_create_immutables: error
+    prefer_final_locals: error
+    prefer_final_fields: error
+    use_key_in_widget_constructors: error
+    use_super_parameters: error
+    unawaited_futures: error
+    avoid_print: error
+
+formatter:
+  page_width: 80
+  trailing_commas: preserve
+
+linter:
+  rules:
+    # Imports
+    always_use_package_imports: true
+    avoid_relative_lib_imports: true
+    directives_ordering: true
+    prefer_relative_imports: false
+    # Formatação
+    require_trailing_commas: true
+    prefer_single_quotes: true
+    # Ordem de membros e argumentos
+    sort_constructors_first: true
+    sort_unnamed_constructors_first: true
+    sort_child_properties_last: true
+    # Tipagem e imutabilidade
+    always_declare_return_types: true
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_final_fields: true
+    prefer_final_locals: true
+    prefer_final_in_for_each: true
+    avoid_dynamic_calls: true
+    # Widgets
+    use_key_in_widget_constructors: true
+    use_super_parameters: true
+    use_build_context_synchronously: true
+    # Async e depuração
+    unawaited_futures: true
+    avoid_print: true

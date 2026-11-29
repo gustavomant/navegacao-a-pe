@@ -1,0 +1,526 @@
+import 'package:caminhar/features/bus/bus_data.dart';
+import 'package:caminhar/features/integrations/integration_models.dart';
+import 'package:caminhar/features/location/location_providers.dart';
+import 'package:caminhar/features/routes/elevation_data.dart';
+import 'package:caminhar/features/routes/route_model.dart';
+import 'package:caminhar/features/scenarios/scenario_model.dart';
+import 'package:caminhar/features/scenarios/scenarios_geometry.dart';
+import 'package:maplibre_gl/maplibre_gl.dart';
+import 'package:material_ui/material_ui.dart';
+
+const _osrmSource = 'OSRM/OSM';
+
+// Geometry and steps are real (OSRM foot, tool/gen_scenarios.py). Lighting,
+// activity, trees, slope limits, stairs and hazards are SIMULATED.
+
+/// Hazard covering [from]..[to] (fractions of the route) with its length.
+RouteHazard _hazard(
+  HazardKind kind,
+  List<LatLng> points,
+  (double, double) span,
+) {
+  final start = (points.length * span.$1).round();
+  final end = (points.length * span.$2).round();
+  final meters = Geo.cumulative(points.sublist(start, end + 1)).last.round();
+  return RouteHazard(
+    kind: kind,
+    startIndex: start,
+    endIndex: end,
+    meters: meters,
+  );
+}
+
+/// Criterion stretch covering [span] (fractions of the route).
+RouteHighlight _highlight(
+  HighlightKind kind,
+  List<LatLng> points,
+  (double, double) span,
+) {
+  final hazard = _hazard(HazardKind.lowLight, points, span);
+  return RouteHighlight(
+    kind: kind,
+    startIndex: hazard.startIndex,
+    endIndex: hazard.endIndex,
+    meters: hazard.meters,
+  );
+}
+
+WalkRoute _route({
+  required RouteKind kind,
+  required int meters,
+  required int minutes,
+  required List<LatLng> points,
+  required List<RouteStep> steps,
+  required List<double> elevations,
+  required int lit,
+  required int trees,
+  required Level busy,
+  required int slope,
+  required bool stairs,
+  (double, double)? lowLight,
+  (double, double)? danger,
+  List<(HighlightKind, (double, double))> highlights = const [],
+}) => WalkRoute(
+  kind: kind,
+  minutes: minutes,
+  distanceMeters: meters,
+  points: points,
+  steps: steps,
+  elevations: elevations,
+  litPercent: lit,
+  treePercent: trees,
+  busy: busy,
+  maxSlopePercent: slope,
+  hasStairs: stairs,
+  hazards: [
+    if (lowLight != null) _hazard(HazardKind.lowLight, points, lowLight),
+    if (danger != null) _hazard(HazardKind.danger, points, danger),
+  ],
+  highlights: [
+    for (final (kind, span) in highlights) _highlight(kind, points, span),
+  ],
+);
+
+/// The demo trip: from the user's (simulated) location at UFABC to Terminal
+/// São Mateus. About 8 km, so it opens with public transport first.
+final scenarios = <Scenario>[
+  Scenario(
+    id: 'ufabc',
+    area: 'São Mateus · zona leste',
+    icon: Icons.directions_bus_rounded,
+    origin: simulatedLocation,
+    destination: const Place(
+      name: 'Terminal São Mateus',
+      position: LatLng(-23.61329, -46.47627),
+      address: 'São Mateus · zona leste',
+    ),
+    routes: [
+      _route(
+        kind: RouteKind.safe,
+        meters: 7996,
+        minutes: 107,
+        points: ufabcSafePoints,
+        steps: ufabcSafeSteps,
+        elevations: ufabcSafeElevations,
+        lit: 94,
+        trees: 34,
+        busy: Level.high,
+        slope: 7,
+        stairs: false,
+        highlights: const [
+          (HighlightKind.lit, (0.03, 0.10)),
+          (HighlightKind.busy, (0.14, 0.22)),
+          (HighlightKind.trees, (0.33, 0.38)),
+          (HighlightKind.lit, (0.48, 0.56)),
+          (HighlightKind.busy, (0.72, 0.80)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.accessible,
+        meters: 8425,
+        minutes: 113,
+        points: ufabcAccessiblePoints,
+        steps: ufabcAccessibleSteps,
+        elevations: ufabcAccessibleElevations,
+        lit: 78,
+        trees: 63,
+        busy: Level.medium,
+        slope: 4,
+        stairs: false,
+        lowLight: (0.40, 0.46),
+        highlights: const [
+          (HighlightKind.gentleSlope, (0.03, 0.09)),
+          (HighlightKind.noStairs, (0.12, 0.14)),
+          (HighlightKind.trees, (0.18, 0.27)),
+          (HighlightKind.trees, (0.52, 0.60)),
+          (HighlightKind.lit, (0.70, 0.76)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.fast,
+        meters: 7757,
+        minutes: 104,
+        points: ufabcFastPoints,
+        steps: ufabcFastSteps,
+        elevations: ufabcFastElevations,
+        lit: 61,
+        trees: 22,
+        busy: Level.medium,
+        slope: 11,
+        stairs: true,
+        lowLight: (0.30, 0.36),
+        danger: (0.62, 0.66),
+        highlights: const [
+          (HighlightKind.lit, (0.05, 0.09)),
+          (HighlightKind.trees, (0.44, 0.48)),
+          (HighlightKind.busy, (0.80, 0.86)),
+        ],
+      ),
+    ],
+    buses: demoBuses,
+    routesSource: _osrmSource,
+  ),
+  ..._walkScenarios,
+];
+
+/// Short walks from UFABC (destinations from OSM / Nominatim). Walking
+/// only: no bus lines are bundled for them.
+final _walkScenarios = <Scenario>[
+  Scenario(
+    id: 'saladino',
+    area: 'CPTM Linha 10 · Casas Populares',
+    icon: Icons.train_rounded,
+    origin: simulatedLocation,
+    destination: const Place(
+      name: 'Estação Prefeito Saladino',
+      position: LatLng(-23.63837, -46.5367),
+      address: 'CPTM Linha 10 · Casas Populares',
+    ),
+    routes: [
+      _route(
+        kind: RouteKind.safe,
+        meters: 2554,
+        minutes: 34,
+        points: saladinoSafePoints,
+        steps: saladinoSafeSteps,
+        elevations: saladinoSafeElevations,
+        lit: 90,
+        trees: 25,
+        busy: Level.high,
+        slope: 6,
+        stairs: false,
+        highlights: const [
+          (HighlightKind.lit, (0.05, 0.15)),
+          (HighlightKind.busy, (0.30, 0.40)),
+          (HighlightKind.lit, (0.62, 0.72)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.accessible,
+        meters: 3849,
+        minutes: 51,
+        points: saladinoAccessiblePoints,
+        steps: saladinoAccessibleSteps,
+        elevations: saladinoAccessibleElevations,
+        lit: 74,
+        trees: 48,
+        busy: Level.medium,
+        slope: 4,
+        stairs: false,
+        lowLight: (0.50, 0.58),
+        highlights: const [
+          (HighlightKind.gentleSlope, (0.05, 0.12)),
+          (HighlightKind.noStairs, (0.20, 0.24)),
+          (HighlightKind.trees, (0.32, 0.46)),
+          (HighlightKind.trees, (0.70, 0.80)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.fast,
+        meters: 2256,
+        minutes: 30,
+        points: saladinoFastPoints,
+        steps: saladinoFastSteps,
+        elevations: saladinoFastElevations,
+        lit: 58,
+        trees: 18,
+        busy: Level.medium,
+        slope: 9,
+        stairs: true,
+        danger: (0.35, 0.42),
+        highlights: const [
+          (HighlightKind.lit, (0.08, 0.14)),
+          (HighlightKind.trees, (0.80, 0.86)),
+        ],
+      ),
+    ],
+    buses: const [],
+    routesSource: _osrmSource,
+  ),
+  Scenario(
+    id: 'celsoDaniel',
+    area: 'Bairro Jardim',
+    icon: Icons.park_rounded,
+    origin: simulatedLocation,
+    destination: const Place(
+      name: 'Parque Celso Daniel',
+      position: LatLng(-23.64752, -46.5359),
+      address: 'Bairro Jardim',
+    ),
+    routes: [
+      _route(
+        kind: RouteKind.safe,
+        meters: 3315,
+        minutes: 44,
+        points: celsoDanielSafePoints,
+        steps: celsoDanielSafeSteps,
+        elevations: celsoDanielSafeElevations,
+        lit: 88,
+        trees: 40,
+        busy: Level.high,
+        slope: 6,
+        stairs: false,
+        highlights: const [
+          (HighlightKind.lit, (0.05, 0.15)),
+          (HighlightKind.busy, (0.30, 0.40)),
+          (HighlightKind.lit, (0.62, 0.72)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.accessible,
+        meters: 3804,
+        minutes: 51,
+        points: celsoDanielAccessiblePoints,
+        steps: celsoDanielAccessibleSteps,
+        elevations: celsoDanielAccessibleElevations,
+        lit: 80,
+        trees: 70,
+        busy: Level.low,
+        slope: 3,
+        stairs: false,
+        highlights: const [
+          (HighlightKind.gentleSlope, (0.05, 0.12)),
+          (HighlightKind.noStairs, (0.20, 0.24)),
+          (HighlightKind.trees, (0.32, 0.46)),
+          (HighlightKind.trees, (0.70, 0.80)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.fast,
+        meters: 2377,
+        minutes: 32,
+        points: celsoDanielFastPoints,
+        steps: celsoDanielFastSteps,
+        elevations: celsoDanielFastElevations,
+        lit: 66,
+        trees: 35,
+        busy: Level.medium,
+        slope: 8,
+        stairs: false,
+        lowLight: (0.55, 0.62),
+        highlights: const [
+          (HighlightKind.lit, (0.08, 0.14)),
+          (HighlightKind.trees, (0.80, 0.86)),
+        ],
+      ),
+    ],
+    buses: const [],
+    routesSource: _osrmSource,
+  ),
+  Scenario(
+    id: 'crianca',
+    area: 'Parque Jaçatuba',
+    icon: Icons.child_care_rounded,
+    origin: simulatedLocation,
+    destination: const Place(
+      name: 'Parque Regional da Criança',
+      position: LatLng(-23.64921, -46.51931),
+      address: 'Parque Jaçatuba',
+    ),
+    routes: [
+      _route(
+        kind: RouteKind.safe,
+        meters: 1330,
+        minutes: 18,
+        points: criancaSafePoints,
+        steps: criancaSafeSteps,
+        elevations: criancaSafeElevations,
+        lit: 92,
+        trees: 30,
+        busy: Level.high,
+        slope: 5,
+        stairs: false,
+        highlights: const [
+          (HighlightKind.lit, (0.05, 0.15)),
+          (HighlightKind.busy, (0.30, 0.40)),
+          (HighlightKind.lit, (0.62, 0.72)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.accessible,
+        meters: 1408,
+        minutes: 19,
+        points: criancaAccessiblePoints,
+        steps: criancaAccessibleSteps,
+        elevations: criancaAccessibleElevations,
+        lit: 70,
+        trees: 55,
+        busy: Level.medium,
+        slope: 3,
+        stairs: false,
+        lowLight: (0.30, 0.38),
+        highlights: const [
+          (HighlightKind.gentleSlope, (0.05, 0.12)),
+          (HighlightKind.noStairs, (0.20, 0.24)),
+          (HighlightKind.trees, (0.32, 0.46)),
+          (HighlightKind.trees, (0.70, 0.80)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.fast,
+        meters: 1187,
+        minutes: 16,
+        points: criancaFastPoints,
+        steps: criancaFastSteps,
+        elevations: criancaFastElevations,
+        lit: 55,
+        trees: 20,
+        busy: Level.low,
+        slope: 7,
+        stairs: true,
+        danger: (0.50, 0.60),
+        highlights: const [
+          (HighlightKind.lit, (0.08, 0.14)),
+          (HighlightKind.trees, (0.80, 0.86)),
+        ],
+      ),
+    ],
+    buses: const [],
+    routesSource: _osrmSource,
+  ),
+  Scenario(
+    id: 'teatro',
+    area: 'Praça IV Centenário · Centro',
+    icon: Icons.theater_comedy_rounded,
+    origin: simulatedLocation,
+    destination: const Place(
+      name: 'Teatro Municipal de Santo André',
+      position: LatLng(-23.65653, -46.53229),
+      address: 'Praça IV Centenário · Centro',
+    ),
+    routes: [
+      _route(
+        kind: RouteKind.safe,
+        meters: 2229,
+        minutes: 30,
+        points: teatroSafePoints,
+        steps: teatroSafeSteps,
+        elevations: teatroSafeElevations,
+        lit: 95,
+        trees: 22,
+        busy: Level.high,
+        slope: 7,
+        stairs: false,
+        highlights: const [
+          (HighlightKind.lit, (0.05, 0.15)),
+          (HighlightKind.busy, (0.30, 0.40)),
+          (HighlightKind.lit, (0.62, 0.72)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.accessible,
+        meters: 2798,
+        minutes: 37,
+        points: teatroAccessiblePoints,
+        steps: teatroAccessibleSteps,
+        elevations: teatroAccessibleElevations,
+        lit: 82,
+        trees: 45,
+        busy: Level.medium,
+        slope: 4,
+        stairs: false,
+        highlights: const [
+          (HighlightKind.gentleSlope, (0.05, 0.12)),
+          (HighlightKind.noStairs, (0.20, 0.24)),
+          (HighlightKind.trees, (0.32, 0.46)),
+          (HighlightKind.trees, (0.70, 0.80)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.fast,
+        meters: 2050,
+        minutes: 27,
+        points: teatroFastPoints,
+        steps: teatroFastSteps,
+        elevations: teatroFastElevations,
+        lit: 64,
+        trees: 15,
+        busy: Level.medium,
+        slope: 10,
+        stairs: true,
+        lowLight: (0.20, 0.27),
+        danger: (0.70, 0.75),
+        highlights: const [
+          (HighlightKind.lit, (0.08, 0.14)),
+          (HighlightKind.trees, (0.80, 0.86)),
+        ],
+      ),
+    ],
+    buses: const [],
+    routesSource: _osrmSource,
+  ),
+  Scenario(
+    id: 'grandPlaza',
+    area: 'Av. Industrial, 600 · Jardim',
+    icon: Icons.local_mall_rounded,
+    origin: simulatedLocation,
+    destination: const Place(
+      name: 'Grand Plaza Shopping',
+      position: LatLng(-23.64872, -46.53192),
+      address: 'Av. Industrial, 600 · Jardim',
+    ),
+    routes: [
+      _route(
+        kind: RouteKind.safe,
+        meters: 2703,
+        minutes: 36,
+        points: grandPlazaSafePoints,
+        steps: grandPlazaSafeSteps,
+        elevations: grandPlazaSafeElevations,
+        lit: 91,
+        trees: 28,
+        busy: Level.high,
+        slope: 6,
+        stairs: false,
+        highlights: const [
+          (HighlightKind.lit, (0.05, 0.15)),
+          (HighlightKind.busy, (0.30, 0.40)),
+          (HighlightKind.lit, (0.62, 0.72)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.accessible,
+        meters: 3299,
+        minutes: 44,
+        points: grandPlazaAccessiblePoints,
+        steps: grandPlazaAccessibleSteps,
+        elevations: grandPlazaAccessibleElevations,
+        lit: 76,
+        trees: 52,
+        busy: Level.medium,
+        slope: 3,
+        stairs: false,
+        lowLight: (0.60, 0.66),
+        highlights: const [
+          (HighlightKind.gentleSlope, (0.05, 0.12)),
+          (HighlightKind.noStairs, (0.20, 0.24)),
+          (HighlightKind.trees, (0.32, 0.46)),
+          (HighlightKind.trees, (0.70, 0.80)),
+        ],
+      ),
+      _route(
+        kind: RouteKind.fast,
+        meters: 1998,
+        minutes: 27,
+        points: grandPlazaFastPoints,
+        steps: grandPlazaFastSteps,
+        elevations: grandPlazaFastElevations,
+        lit: 60,
+        trees: 18,
+        busy: Level.medium,
+        slope: 9,
+        stairs: true,
+        danger: (0.40, 0.46),
+        highlights: const [
+          (HighlightKind.lit, (0.08, 0.14)),
+          (HighlightKind.trees, (0.80, 0.86)),
+        ],
+      ),
+    ],
+    buses: const [],
+    routesSource: _osrmSource,
+  ),
+];
+
+Scenario scenarioById(String id) =>
+    scenarios.firstWhere((s) => s.id == id, orElse: () => scenarios.first);
